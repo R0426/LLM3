@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OMY Control Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css?v=20260122-3" />
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="gridbg"></div>
+
+  <div class="container">
+    <header class="top">
+      <div class="brand">
+        <img src="/static/assets/PhysicalAI_logo_no.png" class="logo" alt="logo" />
+        <div class="brandText">
+          <h1>OMY Control Dashboard</h1>
+          <div class="sub">Text / Voice 입력 · 상태 모니터링</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <span id="pillOnline" class="pill">OFFLINE</span>
+        <span id="pillMode" class="pill">mode: text</span>
+        <span id="pillBusy" class="pill">busy: -</span>
+        <span id="pillQueue" class="pill">q: -</span>
+      </div>
+    </header>
+
+    <div id="errBox" class="errBox hidden">
+      <div class="errTitle">Error</div>
+      <pre id="errText" class="errText"></pre>
+    </div>
+
+    <!-- Two-column fixed layout -->
+    <main class="layout">
+
+      <!-- LEFT COLUMN -->
+      <div class="col colLeft">
+
+        <!-- TOP ROW inside LEFT: joints (left) + images (right) -->
+        <div class="leftTopGrid">
+
+          <!-- Joint visualization (LEFT of images) -->
+          <section class="card jointCard">
+            <div class="cardTitle">Joint States</div>
+
+            <div class="kv">
+              <div class="k">joints</div>
+              <div class="v mono" id="motion_joints">-</div>
+            </div>
+
+            <!-- SAME joint viz IDs (JS-safe) -->
+            <div class="jointViz jointVizStack mt">
+              <div class="jointCanvasWrap">
+                <canvas id="jointCanvas" class="jointCanvas"></canvas>
+              </div>
+              <div id="jointList" class="jointList"></div>
+            </div>
+
+            <div class="hint mt">
+              - 체크박스로 특정 관절만 표시할 수 있고, Clear로 히스토리를 초기화합니다.
+            </div>
+          </section>
+
+          <!-- Images (RIGHT) -->
+          <section class="card">
+            <div class="cardTitle">Detected Box and Estimated Pose</div>
+
+            <div class="detStack">
+              <div class="detBlock">
+                <div class="imgHead">Detected Box (/color_block_detector/debug_image)</div>
+                <div class="imgWrap">
+                  <img id="detImg" class="detImg" alt="detected-box" />
+                  <div id="detPlaceholder" class="imgPlaceholder">No image</div>
+                </div>
+              </div>
+
+              <div class="detBlock">
+                <div class="imgHead">Estimated Pose (/fp_debug_pose)</div>
+                <div class="imgWrap">
+                  <img id="fpPoseImg" class="detImg" alt="estimated-pose" />
+                  <div id="fpPosePlaceholder" class="imgPlaceholder">No pose image</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Perception & Pose Used (no joints here anymore) -->
+        <section class="card">
+          <div class="cardTitle">Perception &amp; Pose Used</div>
+
+          <div class="kv"><div class="k">selected</div><div class="v mono" id="pose_selected">-</div></div>
+          <div class="kv"><div class="k">source</div><div class="v mono" id="pose_source">-</div></div>
+          <div class="kv"><div class="k">frame</div><div class="v mono" id="pose_frame">-</div></div>
+          <div class="kv"><div class="k">xyz</div><div class="v mono" id="pose_xyz">-</div></div>
+          <div class="kv"><div class="k">rpy</div><div class="v mono" id="pose_rpy">-</div></div>
+          <div class="kv"><div class="k">quality</div><div class="v mono" id="pose_quality">-</div></div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col colRight">
+
+        <!-- Command -->
+        <section class="card">
+          <div class="cardTitle">Command</div>
+
+          <div class="row" style="justify-content:space-between; align-items:center;">
+            <div class="hintInline mono">input_mode:</div>
+            <div class="seg">
+              <button id="modeText" class="segBtn active" type="button">Text</button>
+              <button id="modeVoice" class="segBtn" type="button">Voice</button>
+            </div>
+          </div>
+
+          <!-- TEXT -->
+          <div id="panelText" class="panel">
+            <div class="cmdGrid">
+              <div class="cmdLeft">
+                <label class="label">텍스트 명령</label>
+                <textarea id="cmd" class="textarea" placeholder="예) 빨간 2번 / 노란 3번 / 파란 1번"></textarea>
+
+                <div class="row mt">
+                  <button id="send" class="btn primary">전송</button>
+                </div>
+
+                <div class="hint">
+                  - Ctrl+Enter 로 전송 가능합니다.<br/>
+                  - 문장이 길어도 됩니다. (예: “빨간 블록을 2번에 놓아줘”)<br/>
+                </div>
+              </div>
+
+              <div class="cmdRight">
+                <div class="builderTitle">빠른 입력 (Color + Slot)</div>
+
+                <div class="row mt" style="justify-content:space-between; align-items:center;">
+                  <div id="pickCounter" class="hintInline mono">picks: 0</div>
+                  <button id="btnRestart" class="btn danger">Restart</button>
+                </div>
+
+                <div id="slotStatus" class="hint mono mt"></div>
+
+                <label class="label">색</label>
+                <select id="bColor" class="select">
+                  <option value="빨간">빨간</option>
+                  <option value="초록">초록</option>
+                  <option value="파란">파란</option>
+                  <option value="노란" selected>노란</option>
+                  <option value="검은">검은</option>
+                </select>
+
+                <label class="label mt">위치 (슬롯)</label>
+                <select id="bSlot" class="select">
+                  <option value="1">1번</option>
+                  <option value="2">2번</option>
+                  <option value="3" selected>3번</option>
+                  <option value="4">4번</option>
+                  <option value="5">5번</option>
+                  <option value="6">6번</option>
+                  <option value="7">7번</option>
+                  <option value="8">8번</option>
+                  <option value="9">9번</option>
+                </select>
+
+                <div class="row mt">
+                  <label class="chk">
+                    <input id="bUse" type="checkbox" checked />
+                    빌더 값 사용
+                  </label>
+                  <button id="bFill" class="btn">텍스트에 반영</button>
+                </div>
+
+                <div class="label mt">미리보기</div>
+                <pre id="bPreview" class="pre smallPre"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- VOICE -->
+          <div id="panelVoice" class="panel hidden">
+            <div class="row" style="gap:10px; align-items:center;">
+              <button id="btnMic" class="btn primary" type="button">Start</button>
+              <button id="btnMicStop" class="btn" type="button" disabled>Stop</button>
+              <div id="micStatus" class="hintInline mono">mic: idle</div>
+            </div>
+
+            <div class="row mt">
+              <label class="label" style="width:100%;">인식된 문장</label>
+            </div>
+
+            <textarea id="voiceText" class="textarea" placeholder="여기에 음성 인식 결과가 들어옵니다." style="min-height:130px;"></textarea>
+
+            <div class="row mt" style="gap:10px;">
+              <button id="voiceUse" class="btn" type="button">명령 칸에 복사</button>
+              <button id="voiceSend" class="btn primary" type="button">바로 전송</button>
+            </div>
+
+            <div class="hint mt">
+              - “빨간 2번”, “노란 블록 3번에” 같이 말해도 됩니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- Execution Result -->
+        <section class="card">
+          <div class="cardTitle">Execution Result</div>
+
+          <div class="kv"><div class="k">status</div><div class="v mono" id="exec_status">-</div></div>
+          <div class="kv"><div class="k">parsed</div><div class="v mono" id="exec_parsed">-</div></div>
+          <div class="kv"><div class="k">duration</div><div class="v mono" id="exec_duration">-</div></div>
+
+          <div class="k small mt">detail</div>
+          <pre id="exec_detail" class="pre preTall"></pre>
+
+          <div class="hint mt">
+            - 단계 로그(에:approach→grasp→lift→place…)
+          </div>
+        </section>
+
+        <!-- Data Saving -->
+        <section class="card">
+          <div class="cardTitle">Data Saving</div>
+
+          <!-- rosbag / data name with datetime -->
+          <div class="kv">
+            <div class="k">name</div>
+            <div class="v mono" id="log_runid">-</div>
+          </div>
+
+          <!-- number of picked samples -->
+          <div class="kv">
+            <div class="k">samples</div>
+            <div class="v mono" id="log_count">0</div>
+          </div>
+
+          <div class="kv">
+            <div class="k">saved</div>
+            <div class="v mono" id="log_saved">-</div>
+          </div>
+
+          <div class="kv">
+            <div class="k">export</div>
+            <div class="v mono" id="log_export">-</div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=20260122-2"></script>
+</body>
+</html>

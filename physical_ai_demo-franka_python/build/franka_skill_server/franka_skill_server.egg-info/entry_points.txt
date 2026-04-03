@@ -1,0 +1,3 @@
+[console_scripts]
+franka_skill_server = franka_skill_server.skill_server:main
+

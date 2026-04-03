@@ -1,0 +1,9 @@
+[console_scripts]
+dual_franka_exec = franka_exec_manager.04_dual_pick_place:main
+franka_auto_exec = franka_exec_manager.05_auto_pick_place:main
+franka_depthfp_exec = franka_exec_manager.03_depthfp_pick_place:main
+franka_exec_manager = franka_exec_manager.exec_manager:main
+franka_simple_exec = franka_exec_manager.01_simple_pick_place:main
+llm_franka_exec = franka_exec_manager.02_llm_pick_place:main
+position_exec = franka_exec_manager.00_position:main
+

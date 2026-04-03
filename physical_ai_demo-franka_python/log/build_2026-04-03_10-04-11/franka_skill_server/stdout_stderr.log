@@ -1,0 +1,22 @@
+running develop
+running egg_info
+creating franka_skill_server.egg-info
+writing franka_skill_server.egg-info/PKG-INFO
+writing dependency_links to franka_skill_server.egg-info/dependency_links.txt
+writing entry points to franka_skill_server.egg-info/entry_points.txt
+writing requirements to franka_skill_server.egg-info/requires.txt
+writing top-level names to franka_skill_server.egg-info/top_level.txt
+writing manifest file 'franka_skill_server.egg-info/SOURCES.txt'
+reading manifest file 'franka_skill_server.egg-info/SOURCES.txt'
+writing manifest file 'franka_skill_server.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/lib/python3.10/site-packages/franka-skill-server.egg-link (link to .)
+Installing franka_skill_server script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/lib/franka_skill_server
+
+Installed /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server
+running symlink_data
+creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/ament_index
+creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/ament_index/resource_index
+creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/ament_index/resource_index/packages
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server/resource/franka_skill_server -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/ament_index/resource_index/packages
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server/package.xml -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/franka_skill_server

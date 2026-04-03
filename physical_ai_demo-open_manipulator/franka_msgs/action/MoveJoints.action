@@ -1,0 +1,9 @@
+string[] joint_names
+float64[] joint_positions
+float64 speed
+---
+bool success
+string error
+---
+string[] current_joint_names
+float64[] current_joint_positions

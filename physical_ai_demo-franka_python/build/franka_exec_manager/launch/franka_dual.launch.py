@@ -1,0 +1,1 @@
+/home/lab/llm_ws/physical_ai_demo-franka_python/franka_exec_manager/launch/franka_dual.launch.py

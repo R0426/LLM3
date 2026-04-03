@@ -1,0 +1,38 @@
+running develop
+running egg_info
+creating franka_exec_manager.egg-info
+writing franka_exec_manager.egg-info/PKG-INFO
+writing dependency_links to franka_exec_manager.egg-info/dependency_links.txt
+writing entry points to franka_exec_manager.egg-info/entry_points.txt
+writing requirements to franka_exec_manager.egg-info/requires.txt
+writing top-level names to franka_exec_manager.egg-info/top_level.txt
+writing manifest file 'franka_exec_manager.egg-info/SOURCES.txt'
+reading manifest file 'franka_exec_manager.egg-info/SOURCES.txt'
+writing manifest file 'franka_exec_manager.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/python3.10/site-packages/franka-exec-manager.egg-link (link to .)
+Installing dual_franka_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+Installing franka_auto_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+Installing franka_depthfp_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+Installing franka_exec_manager script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+Installing franka_simple_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+Installing llm_franka_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+Installing position_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+
+Installed /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager
+running symlink_data
+creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/ament_index
+creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/ament_index/resource_index
+creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/ament_index/resource_index/packages
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/resource/franka_exec_manager -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/ament_index/resource_index/packages
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/package.xml -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager
+creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_llm_exec.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_simple_exec.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_depthfp_exec.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_auto_exec.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_dual.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/config
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/config/params.yaml -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/config
+symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/config/dual_params.yaml -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/config
+creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/web_ui

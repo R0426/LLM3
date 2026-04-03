@@ -1,0 +1,40 @@
+[1.017s] Invoking command in '/home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager': CONDA_PROMPT_MODIFIER=(base) PYTHONPATH=/home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/build --no-deps symlink_data
+[1.345s] running develop
+[1.571s] running egg_info
+[1.572s] creating franka_exec_manager.egg-info
+[1.572s] writing franka_exec_manager.egg-info/PKG-INFO
+[1.572s] writing dependency_links to franka_exec_manager.egg-info/dependency_links.txt
+[1.572s] writing entry points to franka_exec_manager.egg-info/entry_points.txt
+[1.572s] writing requirements to franka_exec_manager.egg-info/requires.txt
+[1.572s] writing top-level names to franka_exec_manager.egg-info/top_level.txt
+[1.573s] writing manifest file 'franka_exec_manager.egg-info/SOURCES.txt'
+[1.574s] reading manifest file 'franka_exec_manager.egg-info/SOURCES.txt'
+[1.575s] writing manifest file 'franka_exec_manager.egg-info/SOURCES.txt'
+[1.577s] running build_ext
+[1.577s] Creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/python3.10/site-packages/franka-exec-manager.egg-link (link to .)
+[1.578s] Installing dual_franka_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+[1.578s] Installing franka_auto_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+[1.578s] Installing franka_depthfp_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+[1.578s] Installing franka_exec_manager script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+[1.579s] Installing franka_simple_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+[1.579s] Installing llm_franka_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+[1.579s] Installing position_exec script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/franka_exec_manager
+[1.579s] 
+[1.579s] Installed /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager
+[1.579s] running symlink_data
+[1.579s] creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/ament_index
+[1.579s] creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/ament_index/resource_index
+[1.579s] creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/ament_index/resource_index/packages
+[1.579s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/resource/franka_exec_manager -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/ament_index/resource_index/packages
+[1.579s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/package.xml -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager
+[1.580s] creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+[1.580s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_llm_exec.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+[1.580s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_simple_exec.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+[1.580s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_depthfp_exec.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+[1.580s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_auto_exec.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+[1.580s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/launch/franka_dual.launch.py -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/launch
+[1.580s] creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/config
+[1.580s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/config/params.yaml -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/config
+[1.580s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/config/dual_params.yaml -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/config
+[1.580s] creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/share/franka_exec_manager/web_ui
+[1.609s] Invoked command in '/home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager' returned '0': CONDA_PROMPT_MODIFIER=(base) PYTHONPATH=/home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_exec_manager/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_exec_manager/build --no-deps symlink_data

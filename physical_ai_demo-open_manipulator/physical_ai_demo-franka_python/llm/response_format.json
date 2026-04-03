@@ -1,0 +1,62 @@
+{
+  "name": "omy_robot_plan_v1",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "intent": {
+        "type": "string",
+        "enum": ["PICK_AND_PLACE", "MOVE_ONLY", "INSPECT", "STOP", "UNKNOWN"]
+      },
+      "plan_id": { "type": "string", "minLength": 6, "maxLength": 64 },
+      "requires_user_confirmation": { "type": "boolean" },
+      "plan": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "step_id": { "type": "string", "minLength": 4, "maxLength": 32 },
+            "tool_name": { "type": "string" },
+
+            "args_json": { "type": "string", "maxLength": 2000 },
+
+            "risk_level": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+            "success_criteria": { "type": "string", "maxLength": 200 },
+            "on_fail": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "policy": {
+                  "type": "string",
+                  "enum": ["ABORT", "RETRY_ONCE", "RECOVER_ONCE"]
+                },
+                "recovery_steps": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "tool_name": { "type": "string" },
+                      "args_json": { "type": "string", "maxLength": 2000 }
+                    },
+                    "required": ["tool_name", "args_json"]
+                  }
+                }
+              },
+              "required": ["policy", "recovery_steps"]
+            }
+          },
+          "required": ["step_id", "tool_name", "args_json", "risk_level","success_criteria","on_fail"]
+        }
+      },
+      "user_message": { "type": "string", "maxLength": 400 },
+      "safety_notes": { "type": "string", "maxLength": 400 }
+    },
+    "required": ["intent", "plan_id", "requires_user_confirmation", "plan", "user_message" , "safety_notes"]
+  }
+}

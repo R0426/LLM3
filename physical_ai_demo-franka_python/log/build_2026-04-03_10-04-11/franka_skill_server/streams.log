@@ -1,0 +1,24 @@
+[1.010s] Invoking command in '/home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server': CONDA_PROMPT_MODIFIER=(base) PYTHONPATH=/home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server/build --no-deps symlink_data
+[1.216s] running develop
+[1.357s] running egg_info
+[1.357s] creating franka_skill_server.egg-info
+[1.357s] writing franka_skill_server.egg-info/PKG-INFO
+[1.357s] writing dependency_links to franka_skill_server.egg-info/dependency_links.txt
+[1.357s] writing entry points to franka_skill_server.egg-info/entry_points.txt
+[1.357s] writing requirements to franka_skill_server.egg-info/requires.txt
+[1.357s] writing top-level names to franka_skill_server.egg-info/top_level.txt
+[1.357s] writing manifest file 'franka_skill_server.egg-info/SOURCES.txt'
+[1.359s] reading manifest file 'franka_skill_server.egg-info/SOURCES.txt'
+[1.359s] writing manifest file 'franka_skill_server.egg-info/SOURCES.txt'
+[1.360s] running build_ext
+[1.360s] Creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/lib/python3.10/site-packages/franka-skill-server.egg-link (link to .)
+[1.361s] Installing franka_skill_server script to /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/lib/franka_skill_server
+[1.361s] 
+[1.361s] Installed /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server
+[1.361s] running symlink_data
+[1.361s] creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/ament_index
+[1.361s] creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/ament_index/resource_index
+[1.361s] creating /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/ament_index/resource_index/packages
+[1.361s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server/resource/franka_skill_server -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/ament_index/resource_index/packages
+[1.361s] symbolically linking /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server/package.xml -> /home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/share/franka_skill_server
+[1.387s] Invoked command in '/home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server' returned '0': CONDA_PROMPT_MODIFIER=(base) PYTHONPATH=/home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/lab/llm_ws/physical_ai_demo-franka_python/install/franka_skill_server/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/lab/llm_ws/physical_ai_demo-franka_python/build/franka_skill_server/build --no-deps symlink_data

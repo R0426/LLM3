@@ -1,0 +1,7 @@
+float64 joint_position
+float64 speed
+---
+bool success
+string error
+---
+float64 current_joint_position

@@ -1,0 +1,7 @@
+geometry_msgs/PoseStamped target_pose
+float64 speed
+---
+bool success
+string error
+---
+geometry_msgs/PoseStamped current_pose

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OMY Control Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css?v=20260107-1" />
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="gridbg"></div>
+
+
+  <div class="container">
+    <header class="top">
+      <div class="brand">
+        <img src="/static/assets/PhysicalAI_logo_no.png" class="logo" alt="logo" />
+        <div class="brandText">
+          <h1>OMY Control Dashboard</h1>
+          <div class="sub">voice/text 입력 · 상태 모니터링</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <span id="pillOnline" class="pill">OFFLINE</span>
+        <span id="pillInputMode" class="pill">Input_mode: -</span>
+        <span id="pillMode" class="pill">Mode: -</span>
+        <span id="pillBusy" class="pill">busy: -</span>
+        <!-- <span id="pillQueue" class="pill">command: -</span> -->
+
+      </div>
+    </header>
+
+    <div id="errBox" class="errBox hidden">
+      <div class="errTitle">Error</div>
+      <pre id="errText" class="errText"></pre>
+    </div>
+
+    <main class="cards">
+
+      <!-- Detection Image (Left/Right)
+      <section class="card span6">
+        <div class="cardTitle">Detection Image</div>
+
+   
+        <div class="row detRow" style="gap:12px;">
+
+          <div class="imgCol">
+            <div class="imgHead">Left</div>
+            <div class="imgWrap">
+              <img id="detImgL" class="detImg" alt=" " />
+              <div id="detPlaceholderL" class="imgPlaceholder">No image</div>
+            </div>
+          </div>
+
+          <div class="imgCol">
+            <div class="imgHead">Right</div>
+            <div class="imgWrap">
+              <img id="detImgR" class="detImg" alt=" " />
+              <div id="detPlaceholderR" class="imgPlaceholder">No image</div>
+            </div>
+          </div>
+
+        </div>
+      </section> -->
+
+      <section class="card span6 rowspan2" >
+      <div class="cardTitle">Detection Image</div>
+
+      <div class="imgGrid4">
+
+        <div class="imgCol">
+          <div class="imgHead">Left Detections</div>
+          <div class="imgWrap tile">
+            <img id="detImgL" class="detImg" alt=" " />
+            <div id="detPlaceholderL" class="imgPlaceholder">No image</div>
+          </div>
+        </div>
+
+        <div class="imgCol">
+          <div class="imgHead">Right Detections</div>
+          <div class="imgWrap tile">
+            <img id="detImgR" class="detImg" alt=" " />
+            <div id="detPlaceholderR" class="imgPlaceholder">No image</div>
+          </div>
+        </div>
+
+        <div class="imgCol">
+          <div class="imgHead">Current Target</div>
+          <div class="imgWrap tile">
+            <img id="fpImg1" class="detImg" alt=" " />
+            <div id="fpPh1" class="imgPlaceholder">No image</div>
+          </div>
+        </div>
+
+        <div class="imgCol">
+          <div class="imgHead">Target Pose</div>
+          <div class="imgWrap tile">
+            <img id="fpImg2" class="detImg" alt=" " />
+            <div id="fpPh2" class="imgPlaceholder">No image</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+      <!-- Command -->
+      <section class="card span6">
+        <div class="cardTitle">Command</div>
+
+        <div class="row">
+          <select id="mode" class="select">
+            <option value="text">text</option>
+            <option value="voice">voice</option>
+          </select>
+          <button id="applyMode" class="btn">모드 적용</button>
+          <button id="stopBtn" class="btn danger">⛔ 작업 종료</button>
+        </div>
+
+
+        <div class="cmdGrid">
+          <div class="cmdLeft">
+            <label class="label">텍스트 명령</label>
+            <textarea id="cmd" class="textarea" placeholder="예) 노란 블럭을 아래로 8cm 옮겨줘"></textarea>
+
+            <div class="row mt">
+              <button id="send" class="btn primary">전송</button>
+              <button id="recBtn" class="btn">🎙 녹음</button>
+              <span id="recState" class="hintInline"></span>
+            </div>
+
+            <div class="hint">
+              - 전송 시, 우측 “빌더”가 활성화되어 있으면 빌더 값으로 명령문이 생성되어 전송됩니다.
+            </div>
+          </div>
+
+          <div class="cmdRight">
+            <div class="builderTitle">빠른 입력 (색/방향/거리)</div>
+
+            <label class="label">색</label>
+            <select id="bColor" class="select">
+              <option value="빨간">빨간</option>
+              <option value="초록">초록</option>
+              <option value="파란">파란</option>
+              <option value="노란">노란</option>
+            </select>
+
+            <label class="label mt">방향</label>
+            <select id="bDir" class="select">
+              <option value="아래로">아래로</option>
+              <option value="위로">위로</option>
+              <option value="왼쪽으로">왼쪽으로</option>
+              <option value="오른쪽으로">오른쪽으로</option>
+            </select>
+
+            <label class="label mt">이동 거리</label>
+            <div class="row">
+              <input id="bDist" class="input" type="number" step="0.1" value="8" />
+              <select id="bUnit" class="select unit">
+                <option value="cm" selected>cm</option>
+                <option value="mm">mm</option>
+                <option value="m">m</option>
+              </select>
+            </div>
+
+            <div class="row mt">
+              <label class="chk">
+                <input id="bUse" type="checkbox" checked />
+                빌더 값 사용
+              </label>
+              <button id="bFill" class="btn">텍스트에 반영</button>
+            </div>
+
+            <div class="label mt">미리보기</div>
+            <pre id="bPreview" class="pre smallPre"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- <section class="card span6">
+      <div class="cardTitle">Object Pose Estimatioan</div>
+      <div class="row detRow" style="gap:12px;">
+          <div class="imgCol">
+            <div class="imgHead">Current Target</div>
+            <div class="imgWrap sm">
+              <img id="poseImgCur" class="detImg" alt=" " />
+              <div id="posePhCur" class="imgPlaceholder">No image</div>
+            </div>
+          </div>
+          <div class="imgCol">
+            <div class="imgHead">Foundation Pose Estimation</div>
+            <div class="imgWrap sm">
+              <img id="poseImgFP" class="detImg" alt=" " />
+              <div id="posePhFP" class="imgPlaceholder">No imge</div>
+            </div>
+          </div>
+      </div>
+      </section> -->
+
+
+      <section class="card span3">
+        <div class="cardTitle">Current Task</div>
+        <div class="kv"><div class="k">exec_state</div><div class="v mono" id="execState">-</div></div>
+        <div class="kv"><div class="k">exec_stage</div><div class="v mono" id="execStage">-</div></div>
+        <div class="kv"><div class="k">target</div><div class="v mono" id="curTarget">-</div></div>
+        <div class="kv"><div class="k">tool</div><div class="v mono" id="curTool">-</div></div>
+        <div class="kv"><div class="k">mode</div><div class="v mono" id="modeNow">-</div></div>
+      </section>
+
+<!-- 
+      <section class="card span3">
+        <div class="cardTitle">Queue / Busy</div>
+        <div class="kv"><div class="k">busy</div><div class="v mono" id="busy">-</div></div>
+        <div class="kv"><div class="k">queue_size</div><div class="v mono" id="qsize">-</div></div>
+        <div class="kv"><div class="k">input_mode</div><div class="v mono" id="input_mode">-</div></div>
+      </section> -->
+
+      <section class="card span3">
+        <div class="cardTitle">Last Run</div>
+        <div class="k small">last_command</div>
+        <pre id="lastCommand" class="pre"></pre>
+        <div class="k small mt">last_error</div>
+        <pre id="lastError" class="pre preErr"></pre>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=20260107-1"></script>
+</body>
+</html>

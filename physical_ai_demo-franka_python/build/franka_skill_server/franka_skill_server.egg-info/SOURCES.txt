@@ -1,0 +1,13 @@
+package.xml
+setup.cfg
+setup.py
+franka_skill_server/__init__.py
+franka_skill_server/skill_server.py
+franka_skill_server.egg-info/PKG-INFO
+franka_skill_server.egg-info/SOURCES.txt
+franka_skill_server.egg-info/dependency_links.txt
+franka_skill_server.egg-info/entry_points.txt
+franka_skill_server.egg-info/requires.txt
+franka_skill_server.egg-info/top_level.txt
+franka_skill_server.egg-info/zip-safe
+resource/franka_skill_server

@@ -1,0 +1,256 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_state_summary",
+        "description": "Return a compact robot state summary for planning (no raw sensor streams).",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "verbosity": { "type": "string", "enum": ["low", "medium", "high"] }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_objects",
+        "description": "List currently detected objects with IDs and poses from perception.",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filter_class": { "type": "string", "description": "Optional class name filter, e.g., red_block, cube." },
+            "min_confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "max_items": { "type": "integer", "minimum": 1, "maximum": 20 }
+          },
+          "required": ["max_items"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_object_pose",
+        "description": "Get the latest pose of a detected object ID.",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "object_id": { "type": "string" },
+            "frame": { "type": "string", "enum": ["base", "world"] }
+          },
+          "required": ["object_id", "frame"],
+          "additionalProperties": false
+        }
+      }
+    },
+
+    {
+      "type": "function",
+      "function": {
+        "name": "move_to_named_pose",
+        "description": "Move arm to a predefined named pose via MoveIt2 / controller.",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "enum": ["home", "ready", "drop", "stow"] },
+            "speed_level": { "type": "integer", "minimum": 1, "maximum": 3 }
+          },
+          "required": ["name", "speed_level"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "move_ee_pose",
+        "description": "Move end-effector to a target pose (validated workspace only).",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "frame": { "type": "string", "enum": ["base", "world"] },
+            "pose": {
+              "type": "object",
+              "properties": {
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "z": { "type": "number" },
+                "qx": { "type": "number" },
+                "qy": { "type": "number" },
+                "qz": { "type": "number" },
+                "qw": { "type": "number" }
+              },
+              "required": ["x", "y", "z", "qx", "qy", "qz", "qw"],
+              "additionalProperties": false
+            },
+            "speed_level": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "planning_time_s": { "type": "number", "minimum": 0.5, "maximum": 10.0 }
+          },
+          "required": ["frame", "pose", "speed_level"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "cartesian_path",
+        "description": "Execute a Cartesian path with waypoints (short, validated).",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "frame": { "type": "string", "enum": ["base", "world"] },
+            "waypoints": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": { "type": "number" },
+                  "y": { "type": "number" },
+                  "z": { "type": "number" }
+                },
+                "required": ["x", "y", "z"],
+                "additionalProperties": false
+              }
+            },
+            "speed_level": { "type": "integer", "minimum": 1, "maximum": 2 }
+          },
+          "required": ["frame", "waypoints", "speed_level"],
+          "additionalProperties": false
+        }
+      }
+    },
+
+    {
+      "type": "function",
+      "function": {
+        "name": "open_gripper",
+        "description": "Open the gripper to default width.",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "width_mm": { "type": "number", "minimum": 0.0, "maximum": 80.0 }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "close_gripper",
+        "description": "Close the gripper with a force level or target width.",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "force_level": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "width_mm": { "type": "number", "minimum": 0.0, "maximum": 80.0 }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+
+    {
+      "type": "function",
+      "function": {
+        "name": "pick",
+        "description": "High-level pick skill: pregrasp -> approach -> grasp -> lift. Uses object_id from perception.",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "object_id": { "type": "string" },
+            "grasp_hint": { "type": "string", "enum": ["top", "side", "auto"] },
+            "lift_z_m": { "type": "number", "minimum": 0.01, "maximum": 0.20 },
+            "retry": { "type": "integer", "minimum": 0, "maximum": 1 }
+          },
+          "required": ["object_id", "grasp_hint"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "place",
+        "description": "High-level place skill: approach -> release -> retreat.",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "frame": { "type": "string", "enum": ["base", "world"] },
+            "place_pose": {
+              "type": "object",
+              "properties": {
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "z": { "type": "number" },
+                "qx": { "type": "number" },
+                "qy": { "type": "number" },
+                "qz": { "type": "number" },
+                "qw": { "type": "number" }
+              },
+              "required": ["x", "y", "z", "qx", "qy", "qz", "qw"],
+              "additionalProperties": false
+            },
+            "release": { "type": "boolean" },
+            "retreat_z_m": { "type": "number", "minimum": 0.01, "maximum": 0.20 }
+          },
+          "required": ["frame", "place_pose", "release"],
+          "additionalProperties": false
+        }
+      }
+    },
+
+    {
+      "type": "function",
+      "function": {
+        "name": "set_safety_mode",
+        "description": "Switch safety envelope (affects speed/accel and conservative planning).",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "mode": { "type": "string", "enum": ["normal", "cautious"] }
+          },
+          "required": ["mode"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "stop_motion",
+        "description": "Emergency stop for arm motion (soft stop via controller / hard stop via supervisor).",
+        "strict": true,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reason": { "type": "string", "maxLength": 200 }
+          },
+          "required": ["reason"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

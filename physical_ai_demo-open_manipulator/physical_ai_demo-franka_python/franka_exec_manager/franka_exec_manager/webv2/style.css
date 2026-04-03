@@ -1,0 +1,444 @@
+:root{
+  --bg0:#060912;
+  --bg1:#0b1230;
+  --card: rgba(255,255,255,0.06);
+  --card2: rgba(255,255,255,0.08);
+  --line: rgba(255,255,255,0.10);
+  --txt:#e9ecff;
+  --mut:#b9c0ff;
+  --mut2:#9aa3d6;
+  --ok:#33d17a;
+  --err:#ff4d6d;
+  --btn:#2d6cff;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; color:var(--txt); }
+body{ background: radial-gradient(1200px 700px at 25% 15%, #141a46 0%, var(--bg0) 60%); overflow-x:hidden; }
+
+.bg{
+  position:fixed; inset:0;
+  background: radial-gradient(900px 600px at 70% 30%, rgba(255, 88, 160, 0.20), transparent 60%),
+              radial-gradient(800px 520px at 30% 70%, rgba(64, 156, 255, 0.18), transparent 60%);
+  pointer-events:none;
+}
+.gridbg{
+  position:fixed; inset:0;
+  background-image: linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity:0.25;
+  pointer-events:none;
+}
+
+.container{
+  width: min(1720px, calc(100vw - 36px));
+  margin: 22px auto;
+  padding: 0 18px;
+}
+
+/* ultrawide: allow larger */
+@media (min-width: 1800px){
+  .container{
+    width: min(2000px, calc(100vw - 36px));
+  }
+}
+
+
+.top{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.brand{ display:flex; gap: 12px; align-items:center; }
+.logo{ width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35)); }
+.brandText h1{ margin:0; font-size: 22px; letter-spacing: 0.2px; }
+.sub{ color: var(--mut2); font-size: 13px; margin-top: 2px; }
+
+.right{ display:flex; gap: 10px; align-items:center; }
+.pill{
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.06);
+  color: var(--mut);
+  font-size: 12px;
+}
+.pill.ok{ border-color: rgba(51,209,122,0.5); color: #dfffe9; background: rgba(51,209,122,0.10); }
+
+.errBox{
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,77,109,0.35);
+  background: rgba(255,77,109,0.10);
+}
+.hidden{ display:none; }
+.errTitle{ font-weight: 700; color: #ffd3db; }
+.errText{ margin: 8px 0 0; white-space: pre-wrap; color: #ffd3db; }
+
+/* ---------------------------
+   Two column layout  (REVISED)
+   Goal: keep right column usable even when left has complex content
+--------------------------- */
+.layout{
+  margin-top: 14px;
+  display:grid;
+
+  /* more balanced than 1.15/0.85, and prevents tiny command */
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+
+  gap: 14px;
+  align-items: start;
+}
+
+/* IMPORTANT: prevent children from forcing column wider */
+.col{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-width:0;
+}
+
+/* if you have .colLeft/.colRight in your CSS elsewhere, keep them,
+   but do NOT give them min-width > 0 */
+@media (max-width: 1100px){
+  .layout{ grid-template-columns: 1fr; }
+}
+
+/* ---------------------------
+   NEW: Left-top sublayout (Joint + Images side-by-side)
+   Requires HTML wrapper: <div class="leftTopGrid"> ... </div>
+--------------------------- */
+.leftTopGrid{
+  display:grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* Allow the joint card to shrink without pushing anything */
+.jointCard{
+  min-height: 420px;   /* ensures space for big graph + list */
+}
+
+/* Make the inside of the images card not overflow */
+.detStack,
+.detBlock,
+.imgWrap{
+  min-width:0;
+}
+
+/* Stack them when screen is narrower */
+@media (max-width: 1200px){
+  .leftTopGrid{ grid-template-columns: 1fr; }
+}
+
+/* ---------------------------
+   Cards
+--------------------------- */
+.card{
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+
+  /* helps with grid shrinkability */
+  min-width:0;
+}
+.cardTitle{ font-weight: 700; margin-bottom: 10px; color: #f0f2ff; }
+
+/* ---------------------------
+   Detected Box + Estimated Pose (stack)
+--------------------------- */
+.detStack{ display:flex; flex-direction:column; gap:14px; }
+.detBlock{ width:100%; min-width:0; }
+.imgHead{
+  color: var(--mut);
+  font-size: 12px;
+  margin-bottom: 8px;
+  text-align: left;
+}
+.imgWrap{
+  position: relative;
+  border-radius: 14px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.18);
+  aspect-ratio: 16 / 9;
+  min-height: 240px;
+}
+.detImg{
+  width: 100%;
+  height: 100%;
+  display:block;
+  object-fit: contain;
+}
+.imgPlaceholder{
+  position:absolute; inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: rgba(233,236,255,0.55);
+  font-size: 13px;
+}
+
+/* ---------------------------
+   Pre blocks
+--------------------------- */
+.pre{
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 10px 10px;
+  color: rgba(233,236,255,0.92);
+  overflow:auto;
+}
+.smallPre{ min-height: 64px; }
+.preTall{ min-height: 120px; }
+
+/* ---------------------------
+   Command panel layout
+   (minor tweak: make builder not crush on medium widths)
+--------------------------- */
+.cmdGrid{
+  display:grid;
+
+  /* was 1fr 0.9fr; slightly more room for textarea */
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+
+  gap: 12px;
+}
+@media (max-width: 900px){
+  .cmdGrid{ grid-template-columns: 1fr; }
+}
+
+.label{ display:block; color: var(--mut); font-size: 12px; margin-bottom: 6px; }
+.textarea{
+  width:100%;
+  min-height: 140px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 10px 10px;
+  background: rgba(0,0,0,0.18);
+  color: var(--txt);
+  outline:none;
+  resize: vertical;
+}
+.textarea::placeholder{ color: rgba(233,236,255,0.45); }
+
+.select, .input{
+  width:100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 10px;
+  background: rgba(0,0,0,0.18);
+  color: var(--txt);
+  outline:none;
+}
+
+.row{ display:flex; gap: 10px; align-items:center; }
+.mt{ margin-top: 10px; }
+
+.btn{
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 9px 12px;
+  background: rgba(255,255,255,0.08);
+  color: var(--txt);
+  cursor:pointer;
+}
+.btn.primary{
+  background: rgba(45,108,255,0.22);
+  border-color: rgba(45,108,255,0.35);
+}
+.btn:hover{ filter: brightness(1.08); }
+
+.btn.mini{
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.chk{
+  display:flex; gap: 8px; align-items:center;
+  color: var(--mut);
+  font-size: 12px;
+}
+
+.hint{
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(233,236,255,0.55);
+  line-height: 1.35;
+}
+.hintInline{ color: rgba(233,236,255,0.6); font-size: 12px; }
+.mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.divider{ height: 1px; background: rgba(255,255,255,0.10); }
+
+/* ---------------------------
+   Key/Value rows
+--------------------------- */
+.kv{
+  display:grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  align-items: baseline;
+}
+.k{ color: rgba(233,236,255,0.60); font-size: 12px; }
+.v{ color: rgba(233,236,255,0.90); font-size: 12px; }
+
+/* ---------------------------
+   Text / Voice toggle
+--------------------------- */
+.seg{ display:flex; gap: 8px; align-items:center; }
+.segBtn{
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.08);
+  color: var(--txt);
+  cursor: pointer;
+}
+.segBtn.active{
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.26);
+}
+.panel.hidden{ display:none; }
+
+/* ---------------------------
+   Upload bar (lab sync)
+--------------------------- */
+.uploadRow{
+  display:flex;
+  justify-content:space-between;
+  gap: 12px;
+}
+.uploadMeta{ display:flex; flex-direction:column; gap:4px; }
+.uploadBar{
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.10);
+  overflow:hidden;
+}
+.uploadBarFill{
+  height: 100%;
+  width: 0%;
+  background: rgba(45,108,255,0.55);
+  transition: width 0.18s linear;
+}
+.uploadBarFill.syncing{ background: rgba(45,108,255,0.65); }
+.uploadBarFill.uploading{ background: rgba(255, 196, 46, 0.75); }
+.uploadBarFill.done{ background: rgba(51,209,122,0.65); }
+.uploadBarFill.error{ background: rgba(255,77,109,0.70); }
+
+/* ---------------------------
+   Joint visualization (existing)
+   (small tweak: make canvas a bit shorter so the joint card doesn't get huge)
+--------------------------- */
+.jointViz{
+  display:grid;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* default (if used elsewhere): side-by-side */
+.jointViz:not(.jointVizStack){
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+/* NEW: stacked (graph on top, list below) */
+.jointViz.jointVizStack{
+  grid-template-columns: 1fr;
+}
+
+/* keep responsive behavior simple */
+@media (max-width: 1100px){
+  .jointViz:not(.jointVizStack){
+    grid-template-columns: 1fr;
+  }
+}
+
+.jointCanvasWrap{
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.14); /* slightly stronger */
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.18),
+    rgba(0,0,0,0.08)
+  );
+}
+
+.jointCanvas{
+  width: 100%;
+  height: 280px;   /* adjust: 180~220 is nice */
+  display:block;
+}
+
+/* list becomes wider now; let it breathe */
+.jointList{
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.10);
+  padding: 10px;
+  overflow:hidden;
+}
+
+.jHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom: 8px;
+}
+.jTitle{ color: rgba(233,236,255,0.70); font-size: 12px; }
+.jBtns{ display:flex; gap: 8px; }
+
+/* allow taller list since it’s below */
+.jRows{
+  max-height: none;     /* remove artificial cap */
+  overflow: visible;    /* no scrollbar */
+  padding-right: 0;
+}
+
+/* widen value column a bit so it doesn't wrap */
+.jRow{
+  display:grid;
+  grid-template-columns: 1fr 110px;  /* was 92px */
+  gap: 10px;
+  align-items:center;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* make sure joint name column actually uses space */
+.jChk{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+  min-width:0;
+}
+
+.jName{
+  font-size: 12px;
+  white-space: nowrap;
+  overflow:hidden;
+  text-overflow: ellipsis;
+  color: rgba(233,236,255,0.85);
+}
+
+.jVal{
+  font-size: 12px;
+  text-align:right;
+  color: rgba(233,236,255,0.85);
+  font-variant-numeric: tabular-nums;
+}
